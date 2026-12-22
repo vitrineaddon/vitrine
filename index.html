@@ -306,7 +306,7 @@ footer{margin-top:36px;display:flex;justify-content:space-between;flex-wrap:wrap
 </aside>
 </div>
 
-<footer><span>Vitrine v4.7.0</span><span>MP4 first, MKV last</span></footer>
+<footer><span>Vitrine v4.7.2</span><span>MP4 first, MKV last</span></footer>
 </div>
 
 <div class="mobilebar">
@@ -315,7 +315,7 @@ footer{margin-top:36px;display:flex;justify-content:space-between;flex-wrap:wrap
 </div>
 
 <script>
-const BACKENDS=[{"name":"cloudflare","base":"https://vitrineaddon.pages.dev","weight":30},{"name":"vercel","base":"","weight":0},{"name":"prisma","base":"https://mpkr9c26xhr0ymah7sfjhbhc.ewr.prisma.build","weight":6},{"name":"supabase","base":"https://olcednzcqzvkdxlsooey.supabase.co/functions/v1/vitrine","weight":3},{"name":"appwrite","base":"https://vitrine.tor.appwrite.run","weight":4},{"name":"railway","base":"https://vitrine-railway-production.up.railway.app","weight":4},{"name":"netlify","base":"","weight":1},{"name":"alwaysdata","base":"","weight":0},{"name":"serv00","base":"","weight":1},{"name":"convex","base":"","weight":0.3}];
+const BACKENDS=[{"name":"cloudflare","base":"https://vitrineaddon.pages.dev","weight":30},{"name":"vercel","base":"","weight":0},{"name":"prisma","base":"https://mpkr9c26xhr0ymah7sfjhbhc.ewr.prisma.build","weight":6},{"name":"supabase","base":"https://olcednzcqzvkdxlsooey.supabase.co/functions/v1/vitrine","weight":3},{"name":"appwrite","base":"https://vitrine.tor.appwrite.run","weight":4},{"name":"railway","base":"https://vitrine-railway-production.up.railway.app","weight":4},{"name":"netlify","base":"","weight":1},{"name":"alwaysdata","base":"","weight":0},{"name":"serv00","base":"","weight":1},{"name":"convex","base":"","weight":0.3},{"name":"hostinger","base":"","weight":3},{"name":"falix","base":"","weight":2},{"name":"suga","base":"","weight":1},{"name":"cloady","base":"","weight":3}];
 let shardBaseMemo=null;
 function shardBase(){
   if(shardBaseMemo)return shardBaseMemo;
