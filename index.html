@@ -1,0 +1,667 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020203"><title>Vitrine — Configure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230a1016'/%3E%3Cpath d='M9 17h11' stroke='%23b8f3c7' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M9 24h8' stroke='%236fcff6' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M9 31h11' stroke='rgba(255,255,255,.75)' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M26 15.5v17c0 1.9 2.1 3 3.7 2L40 26c1.5-1 1.5-3.1 0-4.1L29.7 13.5c-1.6-1-3.7.1-3.7 2z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--text:#fff;--muted:rgba(235,235,245,.62);--subtle:rgba(235,235,245,.4);--line:rgba(255,255,255,.09);--green:#8fb6d9;--mint:#e3d3a8;--cyan:#8fb6d9;--accent:#8fb6d9}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--text);font-family:-apple-system,Inter,system-ui,sans-serif;font-size:15.5px;line-height:1.55;overflow-x:hidden;background:#000}
+body:before,.p2,.p3{content:"";position:fixed;inset:-4%;z-index:0;background-repeat:no-repeat;will-change:transform,opacity;transform:translate(var(--px,0),var(--py,0)) scale(1.05);filter:blur(2px)}
+body:before{background-image:url(https://vitrineaddon.pages.dev/painting.jpg);background-size:auto 118%;background-position:88% 12%;opacity:calc(.92 - var(--o2,0)*.92);animation:kenburns 46s ease-in-out infinite alternate}
+.p2{background-image:url(https://vitrineaddon.pages.dev/painting2.jpg);background-size:cover;background-position:72% 30%;opacity:calc(var(--o2,0) - var(--o3,0));filter:blur(2px) brightness(.72)}
+.p3{background-image:url(https://vitrineaddon.pages.dev/painting3.jpg);background-size:cover;background-position:68% 32%;opacity:var(--o3,0);filter:blur(2px) brightness(.48) saturate(.8)}
+.shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.95) 24%,rgba(0,0,0,.66) 56%,rgba(0,0,0,.3) 82%,rgba(0,0,0,.5)),linear-gradient(0deg,rgba(0,0,0,.96) 3%,transparent 44%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 28%)}
+@keyframes kenburns{from{background-position:88% 10%}to{background-position:85% 20%}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+@media(max-width:900px){body:before{background-size:auto 92%;background-position:50% 4%}
+.p2,.p3{background-position:50% 30%}
+.shade{background:linear-gradient(180deg,rgba(0,0,0,.68),rgba(0,0,0,.86) 46%,rgba(0,0,0,.95)),linear-gradient(90deg,rgba(0,0,0,.45),transparent 30%,transparent 70%,rgba(0,0,0,.45))}
+.hero{margin:0 auto;text-align:left}}
+::selection{background:rgba(94,234,212,.4)}
+.shell{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:0 24px 130px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 2px}
+.wordmark{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400;font-size:34px;letter-spacing:0;color:#fff;display:flex;align-items:center;gap:6px}
+.wordmark i{width:36px;height:36px;display:grid;place-items:center;font-style:normal}
+.statusbtn{display:inline-flex;align-items:center;min-height:44px;gap:9px;padding:11px 19px 11px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(128deg,rgba(255,255,255,.13),rgba(255,255,255,.04));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 28px rgba(0,0,0,.35);color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-.01em;transition:transform .25s cubic-bezier(.32,.72,0,1),background .25s,border-color .25s}
+.statusbtn:hover{background:linear-gradient(128deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.statusbtn:active{transform:scale(.95)}
+.statusbtn i{width:7px;height:7px;border-radius:50%;background:var(--accent);transition:background .4s}
+.nav-meta{color:var(--subtle);font-size:13px;font-weight:500}
+.hero{padding:22px 2px 30px;max-width:680px}
+h1{font-weight:700;font-size:clamp(40px,6.6vw,60px);line-height:1.08;letter-spacing:-.035em;margin:0}
+h1 .grad{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lede{color:var(--muted);font-size:16.5px;margin:18px 0 0;max-width:33em}
+.lede b{color:#fff;font-weight:600}
+.legend{display:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.summary{position:sticky;top:24px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.summary{position:static}
+.shell{padding:0 16px calc(176px + env(safe-area-inset-bottom))}.card,.summary{padding:22px 18px}.presets{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}h1{font-size:38px}}
+main,aside,.card,.summary,.field{min-width:0}
+.card .grid{margin-top:18px}.card .grid:first-child{margin-top:0}
+.card .toggle+.grid{margin-top:2px}
+details.card summary .card-note{margin-bottom:0}
+/* one rhythm: every block inside a card is 18px from the next, no exceptions */
+.card{display:flex;flex-direction:column;gap:18px}
+.card>*{margin-top:0!important;margin-bottom:0!important}
+.card .card-note{margin:0}
+.card .field{margin:0}
+.card .grid{margin:0;gap:18px 14px}
+.card .toggle{padding:0;border-top:0}
+.card .toggle+.toggle{border-top:1px solid var(--line);padding-top:0;margin-top:-9px!important}
+.card details,.card summary{display:block}
+details.card summary{position:relative;padding-right:34px}
+details.card summary:after{content:'';position:absolute;right:4px;top:6px;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s cubic-bezier(.32,.72,0,1)}
+details.card[open] summary:after{transform:rotate(225deg)}
+#keyStatus,.teststatus{margin:0;min-height:0;font-size:13.5px;color:var(--muted);font-weight:500}
+#keyStatus:empty,.teststatus:empty{display:none}
+#keyStatus:empty{display:none}
+.card>div:not(.toggle):not(.card-head):not(.grid):not(.field):not(.presets):not(.keyrow){display:flex;flex-direction:column;gap:18px}
+.card>div:not(.toggle):not(.card-head):not(.grid):not(.field):not(.presets):not(.keyrow)>*{margin-top:0!important;margin-bottom:0!important}
+.summary{display:flex;flex-direction:column;gap:14px}
+.summary>*{margin-top:0!important;margin-bottom:0!important}
+@media(min-width:901px){.mobilebar{display:none}}
+.card,.summary{position:relative;border-radius:28px;padding:28px clamp(20px,4vw,32px);margin-bottom:20px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.03) 55%,rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(24px) saturate(180%) brightness(1.02);-webkit-backdrop-filter:blur(24px) saturate(180%) brightness(1.02);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.07),inset -1px 0 0 rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.42)}
+.card:after,.summary:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(128deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 30%,transparent 52%)}
+.card:before,.summary:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(130% 100% at 8% -10%,rgba(255,255,255,.42),rgba(255,255,255,.1) 34%,transparent 58%),linear-gradient(128deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 36%,rgba(255,255,255,.01) 60%,rgba(255,255,255,.12) 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card-head{display:flex;align-items:baseline;gap:10px}
+.step-num{display:none}
+h2{font-weight:650;font-size:19px;letter-spacing:-.02em;margin:0}
+h2 small{font-size:12px;font-weight:500;color:var(--subtle);margin-left:8px}
+.card-note{color:var(--muted);font-size:14.5px;margin:8px 0 18px;max-width:35em}
+label.flabel{display:block;font-size:13px;font-weight:600;margin:0 0 8px}
+label.flabel small{color:var(--subtle);font-weight:400}
+.field{margin-bottom:18px}.field:last-child{margin-bottom:0}
+input,select,textarea{width:100%;padding:13px 15px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.07);color:#fff;font-size:16px;font-family:inherit;resize:vertical;appearance:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.14);transition:border-color .18s,background .18s}
+input::placeholder,textarea::placeholder{color:var(--subtle)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
+select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffffff' stroke-opacity='.6' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+.keyrow{display:flex;gap:10px}.keyrow input{flex:1;min-width:0}
+.btn{font-family:inherit;font-weight:600;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.testbtn{flex:none;min-height:50px;padding:0 20px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.testbtn:hover{background:rgba(255,255,255,.16)}
+#keyStatus{font-size:13.5px;margin-top:11px;color:var(--muted);min-height:1.3em;font-weight:500}
+.presets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+@media(max-width:620px){.profiles{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.presets{grid-template-columns:1fr}}
+.preset{min-height:64px;border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:16px;cursor:pointer;background:rgba(255,255,255,.05);transition:.18s;position:relative;box-shadow:inset 0 1px 1px rgba(255,255,255,.18)}
+.preset:hover{background:rgba(255,255,255,.09)}
+.preset b{font-weight:650;font-size:15px;display:block;padding-right:24px}
+.preset span{color:var(--muted);font-size:13px;line-height:1.5;display:block;margin-top:5px}
+.preset .tick{position:absolute;top:15px;right:15px;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);transition:.18s}
+.preset.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
+.preset.sel .tick{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 4.5px #0a0f14}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-direction:row}padding:16px 0;border-top:1px solid var(--line)}
+.toggle:first-child{border-top:0;padding-top:0}
+.toggle b{font-weight:600;font-size:15px}
+.toggle span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.5;max-width:33em}
+.toggle>div{min-width:0}
+.switch{position:relative;width:51px;height:44px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2;padding:0}
+.switch i{position:absolute;left:0;right:0;top:6.5px;height:31px;background:rgba(120,120,128,.36);border-radius:99px;transition:.22s}
+.switch i:after{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.22s cubic-bezier(.4,0,.2,1);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.switch input:checked+i{background:var(--accent)}
+.switch input:checked+i:after{left:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin:0}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.summary h3{font-size:19px;font-weight:650;letter-spacing:-.02em;margin:0}
+.summary .sub{color:var(--muted);font-size:13.5px;margin:5px 0 12px}
+.spec{margin:0;display:grid;grid-template-columns:1fr;gap:0}
+@media(max-width:620px){.spec{grid-template-columns:1fr}}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:13.5px}
+.spec dt{color:var(--subtle);flex:none}.spec dd{margin:0;font-weight:600;text-align:right;max-width:62%}
+.actions{display:flex;gap:10px;margin-top:18px}.actions .install{flex:1}.actions .copybtn{flex:none}
+.install{min-height:54px;padding:14px 24px;border:0;border-radius:27px;background:#fff;color:#000;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.copybtn{min-height:54px;padding:14px 20px;border:1px solid rgba(255,255,255,.22);border-radius:27px;background:rgba(255,255,255,.1);color:#fff;font-size:14.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.copybtn:hover{background:rgba(255,255,255,.16)}
+#linkOut{display:none;margin-top:14px;word-break:break-all;border:1px solid var(--line);border-radius:20px;padding:12px 14px;font-size:12px;line-height:1.6;color:var(--muted);background:rgba(255,255,255,.06)}
+.privacy{color:var(--subtle);font-size:12.5px;line-height:1.65;margin:15px 0 0}
+.privacy b{color:var(--muted)}
+.mobilebar{display:flex;gap:10px;position:fixed;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 28px));bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;padding:9px;border-radius:36px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(28px) saturate(185%) brightness(1.03);-webkit-backdrop-filter:blur(28px) saturate(185%) brightness(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 56px rgba(0,0,0,.45)}
+.mobilebar .install{flex:1}
+footer{margin-top:36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--subtle);font-size:12.5px;font-weight:500;padding:0 2px}
+</style></head><body><div class="p2"></div><div class="p3"></div><div class="shade"></div><div class="shell">
+<nav>
+<div class="wordmark"><img src="https://vitrineaddon.pages.dev/logo.png?v=5" alt="" width="52" height="52" style="display:block">Vitrine</div>
+
+<a class="statusbtn" href="https://vitrineaddon.pages.dev/status"><i></i>Status</a>
+</nav>
+
+<header class="hero">
+<h1>Streams your browser<br><span class="grad">can actually play.</span></h1>
+<p class="lede">One list from your debrid services, torrent sources, Usenet and direct HTTP addons — verified against the exact title, ranked <b>MP4, H.264 and AAC</b> first. MKV, HEVC, DTS and HDR sink to the bottom.</p>
+<div style="margin-top:26px;max-width:560px;border:1px solid rgba(255,255,255,.12);border-radius:28px;background:rgba(255,255,255,.05);backdrop-filter:blur(18px);padding:16px 18px">
+<div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--subtle);margin-bottom:10px">HOW STREAMS SHOW UP</div>
+<div style="font-family:ui-monospace,Menlo,monospace;font-size:clamp(11px,3.4vw,13.5px);line-height:2;word-break:break-word;color:#fff">1080p H.264 AAC · 2.41 GB · 2.2 Mbps · Instant · Torrentio<br><span style="color:var(--muted)">720p H.264 AAC · 1.18 GB · 1.4 Mbps · Instant · Meteor</span><br><span style="color:var(--subtle)">2160p HEVC DTS · 18.2 GB · HDR · Download · TorBox</span></div></div>
+<div class="legend">
+<span><i class="dot" style="background:#b8f3c7;color:#b8f3c7"></i>Browser perfect</span>
+<span><i class="dot" style="background:#eafb78;color:#eafb78"></i>Browser friendly</span>
+<span><i class="dot" style="background:#ffb86b;color:#ffb86b"></i>Might play</span>
+<span><i class="dot" style="background:#ff7a66;color:#ff7a66"></i>Browser risky</span>
+<span><i class="dot" style="background:#6fcff6;color:#6fcff6"></i>Cached on TorBox</span>
+</div>
+</header>
+
+<div class="layout">
+<main>
+<section class="card">
+<div class="card-head"><h2>Quick profiles</h2></div>
+<p class="card-note">Sensible bundles in <span style="font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:16px">one tap</span> — tweak anything after, your sources stay untouched.</p>
+<div class="profiles">
+<div class="preset profile" data-profile="browser" onclick="applyProfile('browser',this)"><i class="tick"></i><b>Browser perfect</b><span>Strict MP4/H.264/AAC, 1080p, 8 GB cap.</span></div>
+<div class="preset profile" data-profile="max" onclick="applyProfile('max',this)"><i class="tick"></i><b>Max quality</b><span>Any format, highest bitrate first, no size cap.</span></div>
+<div class="preset profile" data-profile="hindi" onclick="applyProfile('hindi',this)"><i class="tick"></i><b>Hindi first</b><span>Hindi audio on top, English/Hindi subtitles.</span></div>
+<div class="preset profile" data-profile="kdrama" onclick="applyProfile('kdrama',this)"><i class="tick"></i><b>K-drama</b><span>Korean audio, English/Korean subtitles, HTTP drama sources on.</span></div>
+<div class="preset profile" data-profile="small" onclick="applyProfile('small',this)"><i class="tick"></i><b>Small files</b><span>720p, smallest first, 4 GB and 5 Mbps caps.</span></div>
+</div>
+</section>
+
+<section class="card">
+<div class="card-head"><span class="step-num">01</span><h2>Sources</h2></div>
+<p class="card-note">Add any mix — a debrid service, HTTP addons, your own indexer. Use one or stack them all; everything merges into a single ranked list. Keys live only in your manifest link, never on this server.</p>
+<div class="grid">
+<div class="field"><label class="flabel">TorBox API key <small>optional</small></label>
+<div class="keyrow"><input id="torboxKey" type="password" placeholder="Paste your key" autocomplete="off" oninput="updateSummary()">
+<button class="btn testbtn" onclick="testService('torbox')">Test</button></div>
+<div id="keyStatus"></div></div>
+<div class="field"><label class="flabel">Real-Debrid API key <small>optional</small></label>
+<div class="keyrow"><input id="rdKey" type="password" placeholder="Paste your key" autocomplete="off" oninput="updateSummary()"><button class="btn testbtn" onclick="testService('rd')">Test</button></div><div class="teststatus" id="rdStatus"></div></div>
+<div class="field"><label class="flabel">AllDebrid API key <small>optional</small></label>
+<div class="keyrow"><input id="adKey" type="password" placeholder="Paste your key" autocomplete="off" oninput="updateSummary()"><button class="btn testbtn" onclick="testService('ad')">Test</button></div><div class="teststatus" id="adStatus"></div></div>
+<div class="field"><label class="flabel">Torznab indexer <small>optional, e.g. Prowlarr</small></label>
+<input id="indexerUrl" placeholder="https://prowlarr.example/1/api" oninput="updateSummary()"></div>
+</div>
+<div class="field"><label class="flabel">Indexer API key <small>if your indexer needs one</small></label><div class="keyrow"><input id="indexerKey" type="password" autocomplete="off"><button class="btn testbtn" onclick="testService('indexer')">Test</button></div><div class="teststatus" id="indexerStatus"></div></div>
+<div class="toggle"><div><b>Include Usenet</b><span>TorBox Usenet search (Pro plan). Often the best cached WEB-DLs.</span></div>
+<label class="switch"><input id="usenet" type="checkbox" checked onchange="updateSummary()"><i></i></label></div>
+<div class="toggle"><div><b>Include HTTP sources</b><span>Direct HTTP streams merged into the same ranked list. HDHub, Muft (Indian/Hindi), KissKH and YaStream (Asian drama) are built in; add your own below.</span></div>
+<label class="switch"><input id="httpSources" type="checkbox" checked onchange="updateSummary()"><i></i></label></div>
+<div class="field"><label class="flabel">HTTP addon manifest URLs <small>one per line</small></label><textarea id="httpAddons" rows="3" placeholder="https://pengu.uk/…/manifest.json" oninput="updateSummary()"></textarea><div><button class="btn testbtn" onclick="testService('http')">Test addons</button></div><div class="teststatus" id="httpStatus"></div>
+<p style="color:var(--muted);font-size:13.5px;margin:8px 0 0;line-height:1.6">HDHub, Muft (MX Player's free Indian/Hindi catalog), KissKH and YaStream (K-drama/Asian drama) are included automatically. Paste your personal PenguPlay URL from pengu.uk (sign in there first, then copy your addon URL) or any HTTP addon's manifest to add more. Only browser-playable links are kept.</p></div>
+</section>
+
+
+<section class="card">
+<div class="card-head"><span class="step-num">02</span><h2>Where you watch</h2></div>
+<p class="card-note">The preset tunes how strict the ranking is, and how large a file it will offer you.</p>
+<div class="presets">
+<div class="preset sel" data-preset="chrome" onclick="pick(this)"><i class="tick"></i><b>Chrome / Edge</b><span>Widest codec support. WebM, VP9 and AV1 allowed.</span></div>
+<div class="preset" data-preset="safari" onclick="pick(this)"><i class="tick"></i><b>Safari / iOS</b><span>Strictest. MP4, H.264 and AAC only, smaller files.</span></div>
+<div class="preset" data-preset="any" onclick="pick(this)"><i class="tick"></i><b>Any / TV app</b><span>Light filtering. Quality first, format second.</span></div>
+</div>
+</section>
+
+<section class="card">
+<div class="card-head"><span class="step-num">03</span><h2>Playback</h2></div>
+<p class="card-note">The essentials. Everything else is optional, below.</p>
+<div class="toggle"><div><b>Strict browser mode</b><span>Hide releases that likely won't play in a browser at all.</span></div>
+<label class="switch"><input id="strictBrowser" type="checkbox" checked onchange="updateSummary()"><i></i></label></div>
+<div class="toggle"><div><b>Cached only</b><span>Only releases TorBox already has cached, so playback is instant. Needs a TorBox key.</span></div>
+<label class="switch"><input id="cachedOnly" type="checkbox" onchange="updateSummary()"><i></i></label></div>
+<div class="grid">
+<div class="field"><label class="flabel">Preferred quality</label><select id="quality" onchange="updateSummary()"><option value="">Best browser fit</option><option value="1080p">1080p</option><option value="720p">720p, lighter</option></select></div>
+<div class="field"><label class="flabel">Max size <small>in GB, 0 for none</small></label><input id="maxGb" type="number" value="12" min="0" oninput="updateSummary()"></div>
+<div class="field" style="grid-column:1/-1"><label class="flabel">Sort streams by</label><select id="sortBy" onchange="updateSummary()"><option value="fit">Best browser fit</option><option value="small">Smallest file</option><option value="bitrate">Highest bitrate</option><option value="seeders">Most seeders</option></select></div>
+</div>
+</section>
+
+
+
+<details class="card"><summary style="cursor:pointer;list-style:none"><div class="card-head"><h2>Subtitles &amp; tracking<small>Optional</small></h2></div>
+<p class="card-note" style="margin-bottom:0">OpenSubtitles, Trakt and Simkl scrobbling in the browser player.</p></summary>
+<div>
+<div class="grid">
+<div class="field"><label class="flabel">OpenSubtitles API key</label><input id="osKey" type="password" autocomplete="off" oninput="updateSummary()"></div>
+<div class="field"><label class="flabel">Languages <small>comma separated, e.g. en, es</small></label><input id="subLangs" value="en" oninput="updateSummary()"></div>
+
+<div class="field"><label class="flabel">Trakt <small>client ID + token, optional</small></label>
+<input id="traktClientId" placeholder="Client ID" autocomplete="off" oninput="updateSummary()" style="margin-bottom:8px">
+<input id="traktToken" type="password" placeholder="Access token" autocomplete="off" oninput="updateSummary()"></div>
+<div class="field"><label class="flabel">Simkl <small>client ID + token, optional</small></label>
+<input id="simklClientId" placeholder="Client ID" autocomplete="off" oninput="updateSummary()" style="margin-bottom:8px">
+<input id="simklToken" type="password" placeholder="Access token" autocomplete="off" oninput="updateSummary()"></div>
+
+</div>
+</div>
+</details>
+
+<details class="card"><summary style="cursor:pointer;list-style:none"><div class="card-head"><h2>Advanced<small>Optional</small></h2></div>
+<p class="card-note" style="margin-bottom:0">Stream format, language, limits and exclusions.</p></summary>
+<div>
+<div class="grid">
+<div class="field"><label class="flabel">Preferred audio language <small>e.g. english, spanish</small></label><input id="lang" placeholder="english" oninput="updateSummary()"></div>
+<div class="field"><label class="flabel">Max bitrate <small>Mbps, 0 for none</small></label>
+<div class="keyrow"><input id="maxMbps" type="number" value="0" min="0" oninput="updateSummary()">
+<button type="button" class="btn testbtn" onclick="speedTest(this)">Speed test</button></div></div>
+<div class="field"><label class="flabel">Max results</label><input id="maxResults" type="number" value="25" min="5" max="50" oninput="updateSummary()"></div>
+<div class="field"><label class="flabel">Exclude keywords <small>comma separated</small></label><input id="exclude" placeholder="hindi, cam, dubbed" oninput="updateSummary()"></div>
+<div class="toggle" style="grid-column:1/-1"><div><b>Clean list</b><span>Collapse near-duplicate streams, hide CAM/wrong-language junk when better streams exist, cap the list at the 18 best.</span></div>
+<label class="switch"><input id="cleanList" type="checkbox" checked onchange="updateSummary()"><i></i></label></div>
+
+<div class="field" style="grid-column:1/-1"><label class="flabel">Stream format <small>leave blank for default</small></label><textarea id="format" rows="2" placeholder="{quality} {codec} {audio} · {size} · {bitrate} · {speed} · {source}" oninput="updateSummary()"></textarea>
+<div style="margin-top:12px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(128deg,rgba(255,255,255,.08),rgba(255,255,255,.03));backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);padding:14px 16px">
+<div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--subtle);margin-bottom:8px">EXAMPLE STREAMS</div>
+<div id="formatPreview" style="font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:2;color:#fff;word-break:break-word"></div>
+</div>
+<div style="margin-top:12px"><label class="flabel">Format preset</label>
+<select id="formatPreset" onchange="setFormat(this.value)" style="backdrop-filter:blur(18px) saturate(180%);background:linear-gradient(128deg,rgba(255,255,255,.1),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.28)">
+<option value="">Default</option>
+<option value="{quality} · {size} · {speed}">Minimal</option>
+<option value="{quality} {codec} {audio} · {size} · {bitrate} · {speed} · {seeders} seeders · {source}">Detailed</option>
+<option value="[{quality}] {codec} {audio} | {size} | {bitrate} | {grade}">Bracket</option>
+<option value="{quality} {codec} · {size} · {speed}">Compact</option>
+<option value="{quality} · {bitrate} · {codec} {audio} · {size}">Quality first</option>
+<option value="{size} · {quality} {codec} {audio} · {speed}">Size first</option>
+<option value="{source} · {quality} {codec} {audio} · {size} · {speed}">Source first</option>
+<option value="{grade} · {quality} {codec} {audio} · {size} · {warnings}">Grade first</option>
+<option value="{quality} {container} {codec} {audio} · {size} · {language} · {warnings}">Full detail</option>
+<option value="{filename}">Filename</option>
+</select></div>
+<p style="color:var(--muted);font-size:13px;margin:10px 0 0;line-height:1.7">Placeholders: {quality} {codec} {audio} {container} {size} {bitrate} {speed} {grade} {seeders} {source} {language} {warnings} {filename}</p>
+</div>
+
+</div>
+</div>
+</details>
+
+</main>
+
+<aside class="summary">
+<h3>Your addon</h3>
+<p class="sub">Updates live as you configure.</p>
+<dl class="spec">
+<div><dt>Sources</dt><dd id="sSources">None yet</dd></div>
+<div><dt>Source health</dt><dd id="sHealth">Checking…</dd></div>
+<div><dt>Preset</dt><dd id="sPreset">Chrome / Edge</dd></div>
+<div><dt>Strict mode</dt><dd id="sStrict">On</dd></div>
+<div><dt>Cached only</dt><dd id="sCached">Off</dd></div>
+<div><dt>Quality</dt><dd id="sQuality">Best fit</dd></div>
+<div><dt>Max size</dt><dd id="sSize">12 GB</dd></div>
+<div><dt>Results</dt><dd id="sResults">25</dd></div>
+<div><dt>Subtitles</dt><dd id="sSubs">Off</dd></div>
+</dl>
+<div class="actions"><button class="btn install" onclick="install()">Install in Stremio
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="btn copybtn" onclick="copyLink()">Copy link</button></div>
+<div id="linkOut"></div>
+<div id="qrBox" style="display:none;text-align:center">
+<canvas id="qrCanvas" width="352" height="352" style="width:176px;height:176px;border-radius:20px;background:#fff"></canvas>
+<p style="color:var(--muted);font-size:13px;margin:8px 0 0;line-height:1.6">Scan with your phone or TV camera to install this exact config. The QR is generated on this device — your keys never leave it.</p>
+<div class="actions" style="margin-top:10px"><a id="installWeb" class="btn copybtn" style="flex:1;text-decoration:none" target="_blank" rel="noopener">Stremio Web</a><a id="installNuvio" class="btn copybtn" style="flex:1;text-decoration:none">Open in Nuvio</a></div>
+</div>
+<div class="actions" style="margin-top:10px"><button class="btn copybtn" style="flex:1" onclick="exportCfg()">Export config</button><button class="btn copybtn" style="flex:1" onclick="copyCode()">Copy config code</button></div>
+<div class="field" style="margin-top:4px"><label class="flabel">Import config <small>paste a manifest link or config code</small></label>
+<textarea id="importBox" rows="3" placeholder="https://vitrineaddon.pages.dev/…/manifest.json" autocomplete="off"></textarea>
+<div class="actions" style="margin-top:10px"><button class="btn copybtn" style="flex:1" onclick="importCfg()">Import</button></div>
+<div class="teststatus" id="importStatus"></div>
+<p style="color:var(--muted);font-size:13px;margin:8px 0 0;line-height:1.6">Moving devices? Copy the config code here, paste it on the other device, done. The code contains your keys — treat it like a password and never share it publicly.</p></div>
+<p class="privacy"><b>Your keys stay yours.</b> They're encoded into your personal manifest URL and nowhere else. Anyone holding that link can use the accounts you added, so treat it like a password — rotate a key with its provider if it leaks.</p>
+</aside>
+</div>
+
+<footer><span>Vitrine v4.7.0</span><span>MP4 first, MKV last</span></footer>
+</div>
+
+<div class="mobilebar">
+<button class="btn install" onclick="install()">Install in Stremio</button>
+<button class="btn copybtn" onclick="copyLink()">Copy link</button>
+</div>
+
+<script>
+const BACKENDS=[{"name":"cloudflare","base":"https://vitrineaddon.pages.dev","weight":30},{"name":"vercel","base":"","weight":0},{"name":"prisma","base":"https://mpkr9c26xhr0ymah7sfjhbhc.ewr.prisma.build","weight":6},{"name":"supabase","base":"https://olcednzcqzvkdxlsooey.supabase.co/functions/v1/vitrine","weight":3},{"name":"appwrite","base":"https://vitrine.tor.appwrite.run","weight":4},{"name":"railway","base":"https://vitrine-railway-production.up.railway.app","weight":4},{"name":"netlify","base":"","weight":1},{"name":"alwaysdata","base":"","weight":0},{"name":"serv00","base":"","weight":1},{"name":"convex","base":"","weight":0.3}];
+let shardBaseMemo=null;
+function shardBase(){
+  if(shardBaseMemo)return shardBaseMemo;
+  const live=BACKENDS.filter(b=>b.base&&b.weight>0);
+  if(!live.length||new URLSearchParams(location.search).get('backend')==='origin')
+    return shardBaseMemo=location.origin;
+  try{const saved=localStorage.getItem('vitrineBackend');
+    const hit=live.find(b=>b.name===saved);
+    if(hit)return shardBaseMemo=hit.base;}catch(e){}
+  let total=0;live.forEach(b=>total+=b.weight);
+  let r=Math.random()*total,pick=live[0];
+  for(const b of live){r-=b.weight;if(r<=0){pick=b;break;}}
+  try{localStorage.setItem('vitrineBackend',pick.name);}catch(e){}
+  return shardBaseMemo=pick.base;
+}
+let preset='chrome';
+const presetNames={chrome:'Chrome / Edge',safari:'Safari / iOS',any:'Any / TV app'};
+function pick(el){document.querySelectorAll('.preset[data-preset]').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');preset=el.dataset.preset;
+  if(preset==='safari'){strictBrowser.checked=true;maxGb.value=8;}
+  if(preset==='any'){strictBrowser.checked=false;maxGb.value=0;}
+  if(preset==='chrome'){strictBrowser.checked=true;maxGb.value=12;}
+  updateSummary();}
+function updateSummary(){
+  const tpl=document.getElementById('format').value.trim()||'{quality} {codec} {audio} · {size} · {bitrate} · {speed} · {source}';
+  const vars={quality:'1080p',codec:'H.264',audio:'AAC',container:'MP4',size:'2.41 GB',bitrate:'2.2 Mbps',speed:'Instant',grade:'Browser perfect',seeders:'342',source:'Torrentio',language:'',warnings:'',filename:'Inception.2010.1080p.WEB-DL.H264.AAC.mp4'};
+  const samples=[vars,{quality:'720p',codec:'H.264',audio:'AAC',container:'MP4',size:'1.18 GB',bitrate:'1.4 Mbps',speed:'Instant',grade:'Browser perfect',seeders:'842',source:'Meteor',language:'',warnings:'',filename:'Movie.2024.720p.WEB-DL.H264.AAC.mkv'},{quality:'2160p',codec:'HEVC',audio:'DTS',container:'MKV',size:'18.2 GB',bitrate:'21.0 Mbps',speed:'Download',grade:'Browser risky',seeders:'37',source:'TorBox',language:'',warnings:'HDR',filename:'Movie.2024.2160p.UHD.BluRay.HEVC.DTS.mkv'}];
+  document.getElementById('formatPreview').innerHTML=samples.map((v,i)=>{
+    const line=tpl.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m).replace(/\s*·\s*(?=·|$)/g,'').replace(/^\s*·\s*/,'').replace(/ {2,}/g,' ');
+    return '<div style="opacity:'+(1-i*.32)+'">'+line.replace(/</g,'&lt;')+'</div>';}).join('');
+  const srcs=[];
+  if(torboxKey.value.trim())srcs.push('TorBox'+(usenet.checked?' + Usenet':''));
+  if(document.getElementById('rdKey').value.trim())srcs.push('Real-Debrid');
+  if(document.getElementById('adKey').value.trim())srcs.push('AllDebrid');
+  if(indexerUrl.value.trim())srcs.push('Indexer');
+  if(httpSources.checked)srcs.push('HTTP'+(httpAddons.value.trim()?' + '+httpAddons.value.trim().split(/[\n,]+/).filter(Boolean).length:''));
+  sSources.textContent=srcs.length?srcs.join(' · '):'None yet';
+  sSources.style.color=srcs.length?'':'#ffb86b';
+  document.querySelectorAll('.install').forEach(b=>{b.style.opacity=srcs.length?'1':'.45';});
+  sPreset.textContent=presetNames[preset];
+  sStrict.textContent=strictBrowser.checked?'On':'Off';
+  sCached.textContent=cachedOnly.checked?'On':'Off';
+  sQuality.textContent=quality.value||'Best fit';
+  sSize.textContent=(+maxGb.value>0)?maxGb.value+' GB':'No cap';
+  sResults.textContent=maxResults.value||25;
+  sSubs.textContent=osKey.value.trim()?(subLangs.value.trim()||'en'):'Off';
+  drawQr();
+}
+function manifestUrl(silent){
+  const cfg={torboxKey:torboxKey.value.trim(),indexerUrl:indexerUrl.value.trim(),indexerKey:indexerKey.value.trim(),
+    maxGb:+maxGb.value||0,maxResults:+maxResults.value||25,cachedOnly:cachedOnly.checked,
+    strictBrowser:strictBrowser.checked,usenet:usenet.checked,quality:quality.value,
+    exclude:exclude.value.trim(),cleanList:document.getElementById('cleanList').checked,preset,osKey:osKey.value.trim(),subLangs:subLangs.value.trim()||'en',httpSources:httpSources.checked,httpAddons:httpAddons.value.trim(),format:document.getElementById('format').value.trim(),sort:sortBy.value,lang:lang.value.trim(),maxMbps:+document.getElementById('maxMbps').value||0,
+  rdKey:document.getElementById('rdKey').value.trim()||undefined,
+  adKey:document.getElementById('adKey').value.trim()||undefined,
+  traktClientId:document.getElementById('traktClientId').value.trim()||undefined,
+  traktToken:document.getElementById('traktToken').value.trim()||undefined,
+  simklClientId:document.getElementById('simklClientId').value.trim()||undefined,
+  simklToken:document.getElementById('simklToken').value.trim()||undefined};
+  if(!cfg.torboxKey&&!cfg.rdKey&&!cfg.adKey&&!cfg.indexerUrl&&!cfg.httpAddons&&!cfg.httpSources){if(!silent)alert('Add at least one source first — a debrid key, an HTTP addon, an indexer, or turn on HTTP sources.');return null;}
+  // Strip defaults/empties so the manifest URL stays short (some clients choke on very long URLs).
+  const defaults={indexerUrl:'',indexerKey:'',maxGb:0,maxResults:25,cachedOnly:false,strictBrowser:false,usenet:true,quality:'',exclude:'',cleanList:true,preset:'chrome',osKey:'',subLangs:'en',httpSources:true,httpAddons:'',format:'',sort:'fit',lang:'',maxMbps:0,torboxKey:''};
+  for(const k in defaults) if(cfg[k]===defaults[k]) delete cfg[k];
+  const bytes=new TextEncoder().encode(JSON.stringify(cfg));let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));const enc=btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return shardBase()+'/'+enc+'/manifest.json';
+}
+async function testService(service){
+  const map={torbox:['keyStatus',()=>({key:document.getElementById('torboxKey').value.trim()})],
+    rd:['rdStatus',()=>({key:document.getElementById('rdKey').value.trim()})],
+    ad:['adStatus',()=>({key:document.getElementById('adKey').value.trim()})],
+    indexer:['indexerStatus',()=>({url:document.getElementById('indexerUrl').value.trim(),key:document.getElementById('indexerKey').value.trim()})],
+    http:['httpStatus',()=>({urls:document.getElementById('httpAddons').value.split(/s+/).filter(Boolean)})]};
+  const el=document.getElementById(map[service][0]);
+  el.textContent='Checking…';el.style.color='var(--muted)';
+  try{
+    const r=await fetch(shardBase()+'/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({service:service},map[service][1]()))});
+    const d=await r.json();
+    el.textContent=d.ok?d.detail:(d.detail||d.error);
+    el.style.color=d.ok?'var(--mint)':'#ff7a66';
+  }catch(e){el.textContent='Could not reach the server.';el.style.color='#ff7a66';}
+}
+// Compact QR encoder: byte mode, ECC M, versions 1-12, mask 0.
+// Client-side only so the manifest URL (which contains keys) never
+// leaves the device. Returns module matrix or null if too long.
+function qrMatrix(text){
+  const EC=[10,16,26,18,24,16,18,22,22,26,30,22];
+  const BLOCKS=[[[1,16]],[[1,28]],[[1,44]],[[2,32]],[[2,43]],[[4,27]],[[4,31]],
+    [[2,38],[2,39]],[[3,36],[2,37]],[[4,43],[1,44]],[[1,50],[4,51]],[[6,36],[2,37]]];
+  const ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],
+    [6,26,46],[6,28,50],[6,30,54],[6,32,58]];
+  const REM=[0,7,7,7,7,7,0,0,0,0,0,0];
+  const bytes=[...new TextEncoder().encode(text)];
+  let version=0,dataCw=0;
+  for(let v=1;v<=12;v++){
+    const dc=BLOCKS[v-1].reduce((a,[n,c])=>a+n*c,0);
+    const cap=Math.floor((dc*8-(4+(v<=9?8:16)))/8);
+    if(bytes.length<=cap){version=v;dataCw=dc;break;}
+  }
+  if(!version)return null;
+  const bits=[];
+  const push=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>i)&1);};
+  push(4,4);push(bytes.length,version<=9?8:16);
+  bytes.forEach(b=>push(b,8));
+  const capBits=dataCw*8;
+  for(let i=0;i<4&&bits.length<capBits;i++)bits.push(0);
+  while(bits.length%8)bits.push(0);
+  const pads=[0xec,0x11];let pi=0;
+  while(bits.length<capBits){push(pads[pi++%2],8);}
+  const data=[];for(let i=0;i<bits.length;i+=8){
+    let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b);}
+  // GF(256) + Reed-Solomon
+  const EXP=new Array(512),LOG=new Array(256);
+  let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d;}
+  for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+  const gmul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+  const ecLen=EC[version-1];
+  let gen=[1];
+  for(let i=0;i<ecLen;i++){
+    const next=new Array(gen.length+1).fill(0);
+    for(let j=0;j<gen.length;j++){
+      next[j]^=gmul(gen[j],EXP[i]);next[j+1]^=gen[j];
+    }
+    gen=next;
+  }
+  // gen is in ascending-power order here; build ECC by synthetic division
+  const eccOf=block=>{
+    const res=new Array(ecLen).fill(0);
+    for(const b of block){
+      const factor=b^res.shift();res.push(0);
+      for(let i=0;i<ecLen;i++)res[i]^=gmul(gen[ecLen-1-i],factor);
+    }
+    return res;
+  };
+  const blocks=[];let off=0;
+  for(const [count,cw] of BLOCKS[version-1]){
+    for(let i=0;i<count;i++){blocks.push(data.slice(off,off+cw));off+=cw;}
+  }
+  const eccs=blocks.map(eccOf);
+  const finalBits=[];
+  const maxCw=Math.max(...blocks.map(b=>b.length));
+  for(let i=0;i<maxCw;i++)for(const b of blocks)if(i<b.length)push2(finalBits,b[i]);
+  for(let i=0;i<ecLen;i++)for(const e of eccs)push2(finalBits,e[i]);
+  function push2(arr,val){for(let i=7;i>=0;i--)arr.push((val>>i)&1);}
+  for(let i=0;i<REM[version-1];i++)finalBits.push(0);
+  const size=version*4+17;
+  const mod=Array.from({length:size},()=>new Array(size).fill(null));
+  const set=(r,c,v)=>{if(r>=0&&r<size&&c>=0&&c<size)mod[r][c]=v;};
+  const finder=(r0,c0)=>{
+    for(let r=-1;r<8;r++)for(let c=-1;c<8;c++){
+      const inF=r>=0&&r<7&&c>=0&&c<7;
+      const dark=inF&&(r===0||r===6||c===0||c===6||(r>=2&&r<=4&&c>=2&&c<=4));
+      set(r0+r,c0+c,dark?1:0);
+    }
+  };
+  finder(0,0);finder(0,size-7);finder(size-7,0);
+  for(let i=8;i<size-8;i++){set(6,i,i%2?0:1);set(i,6,i%2?0:1);}
+  const centers=ALIGN[version-1];
+  for(const r of centers)for(const c of centers){
+    if(mod[r][c]!==null)continue;
+    for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++)
+      set(r+dr,c+dc,(Math.max(Math.abs(dr),Math.abs(dc))!==1)?1:0);
+  }
+  // reserve format areas
+  for(let i=0;i<9;i++){if(mod[8][i]===null)mod[8][i]=0;if(mod[i][8]===null)mod[i][8]=0;}
+  for(let i=0;i<8;i++){mod[8][size-1-i]=0;mod[size-1-i][8]=0;}
+  set(size-8,8,1); // dark module
+  if(version>=7){
+    for(let i=0;i<6;i++)for(let j=0;j<3;j++){
+      mod[i][size-11+j]=0;mod[size-11+j][i]=0;
+    }
+  }
+  // data placement, mask 0: flip when (r+c) even
+  let bi=0,up=true;
+  for(let col=size-1;col>0;col-=2){
+    if(col===6)col--;
+    for(let i=0;i<size;i++){
+      const r=up?size-1-i:i;
+      for(const c of [col,col-1]){
+        if(mod[r][c]===null){
+          let bit=bi<finalBits.length?finalBits[bi++]:0;
+          if((r+c)%2===0)bit^=1;
+          mod[r][c]=bit;
+        }
+      }
+    }
+    up=!up;
+  }
+  // format info: ECC M = 00, mask 0
+  const fmtData=(0<<3)|0;
+  let rem=fmtData;
+  for(let i=0;i<10;i++)rem=(rem<<1)^(((rem>>9)&1)?0x537:0);
+  const fmt=((fmtData<<10)|(rem&0x3ff))^0x5412;
+  for(let i=0;i<15;i++){
+    const bit=(fmt>>i)&1;
+    if(i<6)mod[i][8]=bit;else if(i<8)mod[i+1][8]=bit;
+    else mod[size-15+i][8]=bit;
+    if(i<8)mod[8][size-1-i]=bit;else if(i<9)mod[8][7]=bit;
+    else mod[8][14-i]=bit;
+  }
+  mod[size-8][8]=1;
+  if(version>=7){
+    let vrem=version;
+    for(let i=0;i<12;i++)vrem=(vrem<<1)^(((vrem>>11)&1)?0x1f25:0);
+    const vbits=(version<<12)|(vrem&0xfff);
+    for(let i=0;i<18;i++){
+      const bit=(vbits>>i)&1;
+      mod[Math.floor(i/3)][i%3+size-11]=bit;
+      mod[i%3+size-11][Math.floor(i/3)]=bit;
+    }
+  }
+  return mod;
+}
+
+function drawQr(){
+  const box=document.getElementById('qrBox');
+  const u=manifestUrl(true);
+  if(!u){box.style.display='none';return;}
+  const mod=qrMatrix(u);
+  if(!mod){box.style.display='none';return;}
+  box.style.display='block';
+  document.getElementById('installWeb').href='https://web.stremio.com/#/addons?addon='+encodeURIComponent(u);
+  document.getElementById('installNuvio').href='nuvio://'+u.replace(/^https?:\/\//,'');
+  const cv=document.getElementById('qrCanvas'),ctx=cv.getContext('2d');
+  const n=mod.length,quiet=4,cell=cv.width/(n+quiet*2);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)
+    if(mod[r][c])ctx.fillRect((c+quiet)*cell,(r+quiet)*cell,Math.ceil(cell),Math.ceil(cell));
+}
+function install(){const u=manifestUrl();if(!u)return;
+  linkOut.style.display='block';
+  linkOut.innerHTML='Opening Stremio… if nothing happens, your app may not support install links (iOS Stremio does not). Copy the manifest link and paste it into Stremio/Nuvio addons, or <a style="color:#6fcff6" target="_blank" href="https://web.stremio.com/#/addons?addon='+encodeURIComponent(u)+'">install via Stremio Web</a>.<br><br>'+u;
+  location.href='stremio://'+u.replace(/^https?:\/\//,'');}
+async function copyLink(){const u=manifestUrl();if(!u)return;
+  linkOut.style.display='block';linkOut.textContent=u;
+  linkOut.scrollIntoView({behavior:'smooth',block:'nearest'});
+  try{await navigator.clipboard.writeText(u);linkOut.textContent='Copied — '+u;}catch(e){}}
+updateSummary();
+addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*-14,y=(e.clientY/innerHeight-.5)*-10;
+  document.body.style.setProperty('--px',x+'px');document.body.style.setProperty('--py',y+'px');},{passive:true});
+function paintScroll(){const max=document.documentElement.scrollHeight-innerHeight;
+  const p=max>0?scrollY/max:0;
+  const seg=(a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
+  const o2=seg(.1,.34),o3=seg(.52,.78);
+  document.body.style.setProperty('--o2',o2);
+  const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  const pearl=[143,182,217],night=[201,164,92],venus=[159,216,201];
+  const acc=o3>0?mix(night,venus,o3):mix(pearl,night,o2);
+  document.body.style.setProperty('--accent','rgb('+acc.join(',')+')');
+  document.body.style.setProperty('--o3',o3);
+  const p2=document.querySelector('.p2'),p3=document.querySelector('.p3');
+  if(p2)p2.style.opacity=Math.max(0,o2-o3);
+  if(p3)p3.style.opacity=o3;}
+addEventListener('scroll',paintScroll,{passive:true});paintScroll();
+fetch(shardBase()+'/sources').then(r=>r.json()).then(d=>{
+  document.getElementById('sHealth').innerHTML=d.sources.map(x=>
+    '<span style="color:'+(x.up?'#b8f3c7':'#ff7a66')+'">●</span> '+x.name).join('  ');
+}).catch(()=>{document.getElementById('sHealth').textContent='Unknown';});
+function setFormat(v){document.getElementById('format').value=v;updateSummary();}
+async function speedTest(btn){btn.textContent='Testing…';
+  const t=performance.now();const r=await fetch(shardBase()+'/speedtest?'+Date.now());const b=await r.arrayBuffer();
+  const mbps=(b.byteLength*8)/((performance.now()-t)/1000)/1e6;
+  const cap=Math.max(2,Math.floor(mbps*0.7));
+  document.getElementById('maxMbps').value=cap;
+  btn.textContent=Math.round(mbps)+' Mbps · cap '+cap;updateSummary();}
+function exportCfg(){const u=manifestUrl();if(!u)return;
+  const code=u.split('/').slice(-2)[0];
+  const blob=new Blob([JSON.stringify({manifest:u,code:code},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vitrine-config.json';a.click();}
+async function copyCode(){const u=manifestUrl();if(!u)return;
+  const code=u.split('/').slice(-2)[0];
+  linkOut.style.display='block';
+  try{await navigator.clipboard.writeText(code);
+    linkOut.textContent='Config code copied — it contains your keys, keep it private.';}
+  catch(e){linkOut.textContent=code;}}
+let applyingProfile=false;
+function setDevicePreset(p){preset=p;
+  document.querySelectorAll('.preset[data-preset]').forEach(el=>el.classList.toggle('sel',el.dataset.preset===p));}
+function applyProfile(name,el){
+  applyingProfile=true;
+  document.querySelectorAll('.profile').forEach(x=>x.classList.toggle('sel',x===el));
+  const set=(id,v)=>{document.getElementById(id).value=v;};
+  const chk=(id,v)=>{document.getElementById(id).checked=v;};
+  if(name==='browser'){setDevicePreset('chrome');chk('strictBrowser',true);chk('cachedOnly',false);
+    set('quality','1080p');set('maxGb',8);set('sortBy','fit');set('maxMbps',0);set('lang','english');}
+  if(name==='max'){setDevicePreset('any');chk('strictBrowser',false);chk('cachedOnly',false);
+    set('quality','');set('maxGb',0);set('sortBy','bitrate');set('maxMbps',0);}
+  if(name==='hindi'){chk('httpSources',true);chk('strictBrowser',true);
+    set('lang','hindi');set('subLangs','en,hi');set('sortBy','fit');}
+  if(name==='kdrama'){chk('httpSources',true);chk('strictBrowser',true);
+    set('lang','korean');set('subLangs','en,ko');set('sortBy','fit');}
+  if(name==='small'){chk('strictBrowser',true);set('quality','720p');
+    set('maxGb',4);set('sortBy','small');set('maxMbps',5);}
+  updateSummary();applyingProfile=false;}
+document.querySelector('main').addEventListener('input',()=>{
+  if(!applyingProfile)document.querySelectorAll('.profile.sel').forEach(x=>x.classList.remove('sel'));});
+function extractCode(raw){
+  let t=String(raw||'').trim();if(!t)return '';
+  try{const j=JSON.parse(t);if(j&&(j.manifest||j.code||j.config))t=String(j.manifest||j.code||j.config).trim();}catch(e){}
+  t=t.replace(/^stremio:\/\//i,'https://');
+  const m=t.match(/\/([A-Za-z0-9._~-]+)\/manifest\.json/);
+  if(m)return m[1];
+  if(/^[A-Za-z0-9._~-]+$/.test(t))return t;
+  return '';}
+function decodePlain(code){
+  const b64=code.replace(/-/g,'+').replace(/_/g,'/');
+  const bin=atob(b64+'='.repeat((4-b64.length%4)%4));
+  const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));}
+function applyCfg(cfg){
+  const set=(id,v)=>{document.getElementById(id).value=(v==null?'':v);};
+  const chk=(id,v)=>{document.getElementById(id).checked=!!v;};
+  set('torboxKey',cfg.torboxKey);set('rdKey',cfg.rdKey);set('adKey',cfg.adKey);
+  set('indexerUrl',cfg.indexerUrl);set('indexerKey',cfg.indexerKey);
+  chk('usenet',cfg.usenet!==false);chk('httpSources',cfg.httpSources!==false);
+  set('httpAddons',cfg.httpAddons);
+  chk('strictBrowser',cfg.strictBrowser);chk('cachedOnly',cfg.cachedOnly);
+  set('quality',cfg.quality||'');set('maxGb',cfg.maxGb||0);
+  set('sortBy',cfg.sort||'fit');
+  set('osKey',cfg.osKey);set('subLangs',cfg.subLangs||'en');
+  set('traktClientId',cfg.traktClientId);set('traktToken',cfg.traktToken);
+  set('simklClientId',cfg.simklClientId);set('simklToken',cfg.simklToken);
+  set('lang',cfg.lang);set('maxMbps',cfg.maxMbps||0);
+  set('maxResults',cfg.maxResults||25);set('exclude',cfg.exclude);
+  chk('cleanList',cfg.cleanList!==false);
+  set('format',cfg.format);document.getElementById('formatPreset').value='';
+  setDevicePreset(['chrome','safari','any'].includes(cfg.preset)?cfg.preset:'chrome');
+  document.querySelectorAll('.profile.sel').forEach(x=>x.classList.remove('sel'));
+  updateSummary();}
+async function importCfg(){
+  const el=document.getElementById('importStatus');
+  const fail=msg=>{el.textContent=msg;el.style.color='#ff7a66';};
+  const code=extractCode(document.getElementById('importBox').value);
+  if(!code)return fail('Paste a Vitrine manifest link or config code first.');
+  el.textContent='Importing…';el.style.color='var(--muted)';
+  try{
+    let cfg;
+    if(code.startsWith('e1.')){
+      const r=await fetch(shardBase()+'/import',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({code:code})});
+      const d=await r.json();
+      if(!d.ok)throw new Error('bad');
+      cfg=d.cfg;
+    }else cfg=decodePlain(code);
+    if(!cfg||typeof cfg!=='object'||Array.isArray(cfg))throw new Error('bad');
+    applyCfg(cfg);
+    el.textContent='Imported — check your sources above, then Install or Copy link.';
+    el.style.color='var(--mint)';
+  }catch(e){fail('That does not look like a Vitrine config. Nothing was changed.');}}
+</script></body></html>
